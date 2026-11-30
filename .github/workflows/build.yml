@@ -42,7 +42,7 @@ jobs:
 
       - name: Build APK
         working-directory: CG-Ration-Seva
-        run: gradle assembleDebug --stacktrace
+        run: gradle assembleDebug -Pandroid.useAndroidX=true --stacktrace
 
       - name: Decode Keystore
         env:
