@@ -5,6 +5,9 @@ scratch=$(mktemp -d)
 trap 'rm -rf -- "$scratch"' EXIT
 archive="$root/CG-Ration-Seva-V4-Source.zip"
 unzip -p "$archive" '*/PortalPolicy.java' > "$scratch/PortalPolicy.java"
+for source in PortalRoutes ServiceGuide; do
+    unzip -p "$archive" "*/$source.java" > "$scratch/$source.java"
+done
 cat > "$scratch/PortalPolicyTest.java" <<'JAVA'
 package com.dhurve.cgrationseva;
 
@@ -12,6 +15,24 @@ final class PortalPolicyTest {
     public static void main(String[] args) {
         String search = PortalPolicy.PUBLIC_SEARCH;
         assert PortalPolicy.publicSearch(search);
+        assert PortalPolicy.publicSearch(PortalPolicy.PUBLIC_SEARCH_FORM);
+        assert PortalPolicy.PUBLIC_SEARCH_FORM.equals(search + "#form1");
+        String[] expectedPaths = {"/login/aadhar-login", "/login/ration-card-login",
+            "/login/authority-aadhar-login", "/login/mobile-login", "/login/id-login",
+            "/login/fps-card-login", "/login/fps-id-login", "/fps-new-user-registration"};
+        PortalRoutes.Entry[] routes = PortalRoutes.Entry.values();
+        assert routes.length == expectedPaths.length;
+        for (int i = 0; i < routes.length; i++) {
+            assert routes[i].url.equals(PortalRoutes.BASE + expectedPaths[i]);
+            assert PortalPolicy.smartPds(routes[i].url);
+            assert PortalRoutes.focusAllowed(routes[i].url);
+        }
+        assert PortalRoutes.focusAllowed(PortalRoutes.TRACK);
+        assert !PortalRoutes.focusAllowed(PortalRoutes.TRACK + "?unexpected=true");
+        assert !PortalRoutes.focusAllowed(search);
+        assert ServiceGuide.values().length == 8;
+        assert ServiceGuide.forCatalog("new-ration-card", false) != null;
+        assert ServiceGuide.forCatalog("unknown", false) == null;
         assert !PortalPolicy.smartPds(search);
         assert !PortalPolicy.publicSearch(search.replace("https:", "http:"));
         assert !PortalPolicy.publicSearch(search.replace("fcs.cg.gov.in", "fcs.cg.gov.in.example.test"));
@@ -28,7 +49,7 @@ final class PortalPolicyTest {
     }
 }
 JAVA
-javac -d "$scratch" "$scratch/PortalPolicy.java" "$scratch/PortalPolicyTest.java"
+javac -d "$scratch" "$scratch"/*.java
 java -ea -cp "$scratch" com.dhurve.cgrationseva.PortalPolicyTest
 python3 - "$archive" <<'PY'
 import sys
@@ -43,7 +64,10 @@ with ZipFile(sys.argv[1]) as archive:
     appearance = archive.read(java + 'Appearance.java').decode()
     navigation = archive.read(java + 'BottomNavigation.java').decode()
     assert 'if (!openingPublic && !accessGranted)' in main
-    assert 'portal(PortalPolicy.PUBLIC_SEARCH)' in main
+    assert 'portal(PortalPolicy.PUBLIC_SEARCH_FORM)' in main
+    assert 'addJavascriptInterface' not in main
+    assert 'PortalRoutes.focusAllowed(address)' in main
+    assert 'consent.isChecked()) requestService' in account
     assert 'settings.setJavaScriptEnabled(!openingPublic)' in main
     assert 'settings.setDomStorageEnabled(!openingPublic)' in main
     assert 'web != null && !publicPortal ? web : parked' in main
