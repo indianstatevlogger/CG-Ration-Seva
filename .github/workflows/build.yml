@@ -27,8 +27,8 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Test Firebase phone verification wiring
-        run: scripts/test-phone-app-verification.sh
+      - name: Test Firebase email verification wiring
+        run: scripts/test-email-app-verification.sh
       - name: Test registration validation
         run: scripts/test-registration-validation.sh
 

@@ -33,15 +33,13 @@ public class RegistrationTest {
         check(!RegistrationValidation.district("Unknown"));
         check(!RegistrationValidation.name("   "));
         String mobile = "9876543210";
-        String verified = "+91" + mobile;
-        String email = "citizen@example.test";
-        check(RegistrationValidation.canSubmit("Citizen", mobile, "Raipur", email, true, verified));
-        check(!RegistrationValidation.canSubmit("", mobile, "Raipur", email, true, verified));
-        check(!RegistrationValidation.canSubmit("Citizen", mobile, "", email, true, verified));
-        check(!RegistrationValidation.canSubmit("Citizen", mobile, "Raipur", "", true, verified));
-        check(!RegistrationValidation.canSubmit("Citizen", mobile, "Raipur", email, false, verified));
-        check(!RegistrationValidation.canSubmit("Citizen", mobile, "Raipur", email, true, "+918765432109"));
-        check(!RegistrationValidation.canSubmit("Citizen", mobile, "Raipur", email, true, null));
+        String email = "citizen@gmail.com";
+        check(RegistrationValidation.canSubmit("Citizen", mobile, "Raipur", email, true));
+        check(!RegistrationValidation.canSubmit("", mobile, "Raipur", email, true));
+        check(!RegistrationValidation.canSubmit("Citizen", mobile, "", email, true));
+        check(!RegistrationValidation.canSubmit("Citizen", mobile, "Raipur", "", true));
+        check(!RegistrationValidation.canSubmit("Citizen", mobile, "Raipur", email, false));
+        check(!RegistrationValidation.canSubmit("Citizen", mobile, "Raipur", "person@example.test", true));
         System.out.println("Registration validation tests passed.");
     }
 
