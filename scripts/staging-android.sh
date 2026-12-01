@@ -80,8 +80,6 @@ def replace(relative, old, new, occurrences=1):
     path.write_text(text.replace(old, new))
 
 replace('app/build.gradle', "applicationId 'com.dhurve.cgrationseva'", f"applicationId '{package}'")
-replace('app/src/main/AndroidManifest.xml', 'android:label="CG Ration Seva"',
-        'android:label="CG Ration Seva Staging"')
 replace('app/src/main/AndroidManifest.xml', 'com.dhurve.cgrationseva.pdf', package + '.pdf')
 replace('app/src/main/java/com/dhurve/cgrationseva/MainActivity.java',
         'content://com.dhurve.cgrationseva.pdf/', 'content://' + package + '.pdf/', 2)
@@ -100,7 +98,7 @@ build_tools="${ANDROID_HOME:?Set ANDROID_HOME}/build-tools/35.0.0"
 apk="$scratch/CG-Ration-Seva/app/build/outputs/apk/debug/app-debug.apk"
 "$build_tools/aapt" dump badging "$apk" > "$scratch/badging"
 grep -q "^package: name='com.dhurve.cgrationseva.staging'" "$scratch/badging"
-grep -q "^application-label:'CG Ration Seva Staging'" "$scratch/badging"
+grep -q "^application-label:'CG Rasan Info'" "$scratch/badging"
 "$build_tools/apksigner" verify --print-certs "$apk" > "$scratch/signature"
 expected=$(sed -n 's/.*SHA1:[[:space:]]*//p' "$scratch/certificate" | tr -d ':' | tr 'A-F' 'a-f')
 grep -qx "Signer #1 certificate SHA-1 digest: $expected" "$scratch/signature"
