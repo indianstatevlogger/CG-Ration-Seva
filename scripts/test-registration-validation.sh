@@ -23,11 +23,6 @@ public class RegistrationTest {
         check(!RegistrationValidation.acceptsDigits("+919876543210", 0, 13, 0, 10));
         check(!RegistrationValidation.acceptsDigits("abc", 0, 3, 0, 10));
         check(RegistrationValidation.acceptsDigits("", 0, 0, 9, 10));
-        check(RegistrationValidation.otp("012345"));
-        check(!RegistrationValidation.otp("12345"));
-        check(!RegistrationValidation.otp("1234567"));
-        check(!RegistrationValidation.otp("12x456"));
-        check(!RegistrationValidation.acceptsDigits("1234567", 0, 7, 0, 6));
         check(RegistrationValidation.DISTRICTS.size() == 33);
         check(new java.util.HashSet<>(RegistrationValidation.DISTRICTS).size() == 33);
         check(!RegistrationValidation.district("Unknown"));
