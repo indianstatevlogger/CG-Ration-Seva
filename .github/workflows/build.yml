@@ -27,8 +27,8 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Test staging authentication boundary
-        run: scripts/test-staging-phone-mode.sh
+      - name: Test Firebase phone verification wiring
+        run: scripts/test-phone-app-verification.sh
 
       - name: Setup Android SDK
         shell: bash
