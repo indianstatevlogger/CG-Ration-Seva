@@ -29,6 +29,8 @@ jobs:
 
       - name: Test Firebase phone verification wiring
         run: scripts/test-phone-app-verification.sh
+      - name: Test registration validation
+        run: scripts/test-registration-validation.sh
 
       - name: Setup Android SDK
         shell: bash
