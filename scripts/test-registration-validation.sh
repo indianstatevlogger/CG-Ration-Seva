@@ -5,6 +5,7 @@ scratch=$(mktemp -d)
 trap 'rm -rf -- "$scratch"' EXIT
 src=CG-Ration-Seva/app/src/main/java/com/dhurve/cgrationseva/RegistrationValidation.java
 unzip -p "$root/CG-Ration-Seva-V4-Source.zip" "$src" > "$scratch/RegistrationValidation.java"
+unzip -p "$root/CG-Ration-Seva-V4-Source.zip" "${src%/*}/DistrictPickerLayout.java" > "$scratch/DistrictPickerLayout.java"
 cat > "$scratch/RegistrationTest.java" <<'JAVA'
 package com.dhurve.cgrationseva;
 
@@ -35,6 +36,13 @@ public class RegistrationTest {
         check(!RegistrationValidation.canSubmit("Citizen", mobile, "Raipur", "", true));
         check(!RegistrationValidation.canSubmit("Citizen", mobile, "Raipur", email, false));
         check(!RegistrationValidation.canSubmit("Citizen", mobile, "Raipur", "person@example.test", true));
+        for (int[] screen : new int[][] {{320, 480}, {360, 640}, {412, 915}, {640, 320}, {800, 1280}}) {
+            check(DistrictPickerLayout.width(screen[0]) <= screen[0] - 32);
+            check(DistrictPickerLayout.width(screen[0]) <= 440);
+            check(DistrictPickerLayout.height(screen[1]) <= screen[1] - 24);
+            check(DistrictPickerLayout.height(screen[1]) <= 560);
+            check(DistrictPickerLayout.height(screen[1]) > 200);
+        }
         System.out.println("Registration validation tests passed.");
     }
 
