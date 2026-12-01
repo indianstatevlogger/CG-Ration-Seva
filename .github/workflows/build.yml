@@ -27,6 +27,9 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Test staging authentication boundary
+        run: scripts/test-staging-phone-mode.sh
+
       - name: Setup Android SDK
         shell: bash
         run: |
