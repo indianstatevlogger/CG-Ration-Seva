@@ -35,6 +35,8 @@ jobs:
         run: scripts/test-staging-catalog.sh
       - name: Test portal trust and guest access
         run: scripts/test-staging-portal.sh
+      - name: Test announcement unread counts and push permissions
+        run: scripts/test-broadcast-notifications.sh
 
       - name: Setup Android SDK
         shell: bash
