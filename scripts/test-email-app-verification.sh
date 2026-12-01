@@ -8,10 +8,10 @@ from zipfile import ZipFile
 with ZipFile(sys.argv[1]) as zipped:
     activity = zipped.read('CG-Ration-Seva/app/src/main/java/com/dhurve/cgrationseva/AccountActivity.java')
     for removed in (b'PhoneAuthProvider', b'Send SMS Code', b'Email Verification OTP',
-                    b'sendRegistrationEmailOtp', b'verifyRegistrationEmailOtp'):
+                    b'sendRegistrationEmailOtp', b'verifyRegistrationEmailOtp', b'batch.commit()', b'data.put("registrationCode"'):
         assert removed not in activity, removed
     for expected in (b'token.getSignInProvider()', b'token.getClaims().get("email_verified")',
-                     b'user.getIdToken(true)', b'data.put("mobileVerified", false)', b'batch.commit()'):
+                     b'user.getIdToken(true)', b'getHttpsCallable("registerStagingCustomer")', b'snapshot.getString("registrationCode")'):
         assert expected in activity, expected
     print('Registration uses verified Google identity and keeps mobile as contact information.')
 PYTHON
