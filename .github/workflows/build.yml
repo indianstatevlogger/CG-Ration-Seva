@@ -31,6 +31,8 @@ jobs:
         run: scripts/test-email-app-verification.sh
       - name: Test registration validation
         run: scripts/test-registration-validation.sh
+      - name: Test duplicate staging catalog display
+        run: scripts/test-staging-catalog.sh
 
       - name: Setup Android SDK
         shell: bash
