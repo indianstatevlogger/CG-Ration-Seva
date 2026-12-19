@@ -1,0 +1,29 @@
+name: Check V5 recharge source
+on:
+  push:
+    branches: [codex/v5-staging-recharge]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile:
+    if: github.ref == 'refs/heads/codex/v5-staging-recharge'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - run: unzip -o CG-Ration-Seva-V4-Source.zip
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: scripts/test-email-app-verification.sh
+      - run: scripts/test-registration-validation.sh
+      - run: scripts/test-staging-catalog.sh
+      - run: scripts/test-staging-portal.sh
+      - run: scripts/test-broadcast-notifications.sh
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Compile Android source without signing or publishing
+        working-directory: CG-Ration-Seva
+        run: gradle :app:compileDebugJavaWithJavac --stacktrace
